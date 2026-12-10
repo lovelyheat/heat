@@ -7,12 +7,11 @@ export interface FilmEntry {
   poster?: string;
 }
 
-export interface TrackEntry {
-  title: string;
-  artist: string;
-  album: string;
-  duration: string;
-  isPlaying?: boolean;
-  url?: string;
-  image?: string;
+export interface RepoEntry {
+  name: string;
+  description: string;
+  language: string | null;
+  stars: number | null;
+  href: string;
+  pushedAt?: string;
 }

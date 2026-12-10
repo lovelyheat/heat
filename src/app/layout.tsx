@@ -1,20 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
+import { Funnel_Display, Funnel_Sans, Geist } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import { buildDiscordComponentEmbedJson, getLanyardAvatarProxyUrl } from "@/lib/link-preview";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
-const sans = Instrument_Sans({
+const sans = Funnel_Sans({
   subsets: ["latin"],
-  variable: "--font-instrument-sans",
+  variable: "--font-funnel-sans",
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
+// Years and the footer.
+const geist = Geist({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const display = Funnel_Display({
+  subsets: ["latin"],
+  variable: "--font-funnel-display",
   display: "swap",
 });
 
@@ -26,7 +32,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: siteConfig.name,
   icons: {
-    icon: { url: "/avatar.svg", type: "image/svg+xml" },
+    icon: { url: "/avatar.png", type: "image/png" },
+    apple: "/avatar.png",
   },
   openGraph: {
     siteName: new URL(siteConfig.url).host,
@@ -53,7 +60,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} dark`}>
+    <html lang="en" className={`${sans.variable} ${display.variable} ${geist.variable} dark`}>
       <head>
         <script
           id="discord:component-embed"

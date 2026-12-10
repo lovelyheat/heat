@@ -84,6 +84,8 @@ export function Snowfall({ enabled = true }: SnowfallProps) {
     let flakes: Flake[] = [];
     let rafId = 0;
     let lastTime = performance.now();
+    let gust = 0;
+    let lastPointerX: number | null = null;
 
     const makeFlake = (spawnInView: boolean): Flake => {
       const z = Math.random() ** 2;
@@ -137,7 +139,8 @@ export function Snowfall({ enabled = true }: SnowfallProps) {
       lastTime = now;
       const t = now / 1000;
 
-      const breeze = 16 + Math.sin(t * 0.07) * 7 + Math.sin(t * 0.19 + 1.3) * 3;
+      gust *= Math.exp(-dt * 1.4);
+      const breeze = 16 + Math.sin(t * 0.07) * 7 + Math.sin(t * 0.19 + 1.3) * 3 + gust;
 
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -150,6 +153,7 @@ export function Snowfall({ enabled = true }: SnowfallProps) {
 
         if (f.y > height + f.size) f = flakes[i] = makeFlake(false);
         if (f.x > width + 20) f.x -= width + 40;
+        else if (f.x < -20) f.x += width + 40;
 
         const x = f.x + Math.sin(t * f.flutterFreq + f.phase) * f.flutterAmp;
         const half = (f.sprite.width / dpr) / 2;
@@ -168,13 +172,23 @@ export function Snowfall({ enabled = true }: SnowfallProps) {
       lastTime = performance.now();
     };
 
+    // Sweeping the cursor pushes a decaying gust through the snow.
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && lastPointerX !== null) {
+        gust = Math.max(-120, Math.min(120, gust + (e.clientX - lastPointerX) * 0.5));
+      }
+      lastPointerX = e.clientX;
+    };
+
     rafId = requestAnimationFrame(tick);
     window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [enabled]);

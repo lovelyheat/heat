@@ -1,6 +1,6 @@
-import type { FilmEntry, TrackEntry } from "@/types";
+import type { FilmEntry, RepoEntry } from "@/types";
 
-export type { FilmEntry, TrackEntry };
+export type { FilmEntry, RepoEntry };
 
 export const siteConfig = {
   name: "heat",
@@ -8,13 +8,9 @@ export const siteConfig = {
   discordUserId: "511514178788392990",
   socials: {
     x: {
-      name: "Twitter",
-      displayName: "heat",
+      name: "X",
       handle: "@rtnangl",
       href: "https://x.com/rtnangl",
-      caption: "",
-      avatar: "/x/avatar.jpg",
-      banner: "/x/banner.jpg",
     },
     letterboxd: {
       name: "Letterboxd",
@@ -56,48 +52,6 @@ export const siteConfig = {
         },
       ] satisfies FilmEntry[],
     },
-    lastfm: {
-      name: "Last.fm",
-      handle: "lovelyheat",
-      href: "https://www.last.fm/user/lovelyheat",
-      scrobbles: null as string | null,
-      fallbackTrack: {
-        title: "4ÆM",
-        artist: "Grimes",
-        album: "Miss Anthropocene",
-        duration: "4:31",
-        isPlaying: false,
-        url: "https://www.last.fm/user/lovelyheat",
-        image:
-          "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/42/09/05/42090506-501e-1311-bd53-680a3f73c113/191400023659.png/300x300bb.jpg",
-      } satisfies TrackEntry,
-      recentRotation: [
-        {
-          title: "Kerosene",
-          artist: "Crystal Castles",
-          album: "(III)",
-          duration: "3:12",
-          image:
-            "https://is1-ssl.mzstatic.com/image/thumb/Music113/v4/af/c2/0c/afc20cde-17b5-2002-7a40-f28536312089/5400863128418_cover.jpg/300x300bb.jpg",
-        },
-        {
-          title: "Be Quiet and Drive",
-          artist: "Deftones",
-          album: "Around the Fur",
-          duration: "5:08",
-          image:
-            "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/27/cb/b4/27cbb40e-f8c6-dede-9c69-62089a873fa9/093624919803.jpg/300x300bb.jpg",
-        },
-        {
-          title: "Genesis",
-          artist: "Justice",
-          album: "Cross",
-          duration: "3:54",
-          image:
-            "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/62/e4/01/62e40187-e672-17e5-f31f-9aee262703a3/mzi.bifzeufu.jpg/300x300bb.jpg",
-        },
-      ] satisfies TrackEntry[],
-    },
     discord: {
       name: "Discord",
       handle: "lovelyheat",
@@ -106,8 +60,18 @@ export const siteConfig = {
     },
     github: {
       name: "GitHub",
-      handle: "GitHub",
+      handle: "lovelyheat",
       href: "https://github.com/lovelyheat",
+      // Hand-picked; live stars/language/last push come from /api/github, these are the offline fallback.
+      repos: [
+        {
+          name: "league-account-switcher",
+          description: "One-click League of Legends account switching for Windows.",
+          language: "C#",
+          stars: null,
+          href: "https://github.com/lovelyheat/league-account-switcher",
+        },
+      ] satisfies RepoEntry[],
     },
   },
   year: "2026",

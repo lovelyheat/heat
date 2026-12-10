@@ -7,7 +7,7 @@
   color-scheme: dark;
   --radius: 1.625rem;
   --background: #000000;
-  --foreground: #f4f4f5;
+  --foreground: #f4f6f8;
   --card: #0a0a0b;
   --card-foreground: #f4f4f5;
   --popover: #0c0c0d;
@@ -17,7 +17,7 @@
   --secondary: #141417;
   --secondary-foreground: #e4e4e7;
   --muted: #141417;
-  --muted-foreground: #71717a;
+  --muted-foreground: #a3abb5;
   --accent: rgba(255, 255, 255, 0.06);
   --accent-foreground: #ffffff;
   --destructive: #e11d48;
@@ -50,9 +50,12 @@
   --radius-lg: calc(var(--radius) - 4px);
   --radius-xl: var(--radius);
 
-  --color-ember: #e11d48;
-  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-snow: #f4f6f8;
+  --color-frost: #a3abb5;
+  --color-dusk: #6b7480;
+  --font-sans: var(--font-funnel-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-geist: var(--font-geist-sans), ui-sans-serif, sans-serif;
+  --font-display: var(--font-funnel-display), var(--font-funnel-sans), ui-sans-serif, sans-serif;
 }
 
 html {
@@ -97,46 +100,4 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.24);
-}
-
-@keyframes eq-pulse {
-  0%, 100% {
-    transform: scaleY(0.28);
-  }
-  50% {
-    transform: scaleY(1);
-  }
-}
-
-@keyframes spin-cw {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-eq-1 {
-  animation: eq-pulse 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-.animate-eq-2 {
-  animation: eq-pulse 0.82s cubic-bezier(0.4, 0, 0.2, 1) infinite 0.18s;
-}
-.animate-eq-3 {
-  animation: eq-pulse 1.18s cubic-bezier(0.4, 0, 0.2, 1) infinite 0.34s;
-}
-.animate-eq-4 {
-  animation: eq-pulse 0.92s cubic-bezier(0.4, 0, 0.2, 1) infinite 0.1s;
-}
-
-.animate-disc-spin {
-  animation: spin-cw 5s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-eq-1,
-  .animate-eq-2,
-  .animate-eq-3,
-  .animate-eq-4,
-  .animate-disc-spin {
-    animation: none;
-  }
 }
