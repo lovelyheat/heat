@@ -24,6 +24,7 @@ export interface LanyardActivity {
   type: number;
   url?: string;
   application_id?: string;
+  platform?: string;
   created_at?: number;
   state?: string | null;
   details?: string | null;

@@ -2,11 +2,10 @@
   <br />
   <img src="https://api.lanyard.rest/511514178788392990.png" width="84" height="84" alt="heat" />
   <h1>heat</h1>
-  <p>Personal site for <a href="https://heat.rest">heat.rest</a> — live Discord presence, recent Last.fm plays, Letterboxd logs, and X profile.</p>
+  <p>Personal site for <a href="https://heat.rest">heat.rest</a> — live Discord presence, a featured GitHub repo, and Letterboxd logs.</p>
   <p>
     <a href="https://x.com/rtnangl">X</a> ·
     <a href="https://discord.com/users/511514178788392990">Discord</a> ·
-    <a href="https://www.last.fm/user/lovelyheat">Last.fm</a> ·
     <a href="https://letterboxd.com/lovelyheat">Letterboxd</a> ·
     <a href="https://github.com/lovelyheat">GitHub</a>
   </p>
@@ -18,12 +17,11 @@
 
 | | |
 | :--- | :--- |
-| **Hero & Favicon** | Pulls live Discord avatar and animated decoration via Lanyard, and mirrors the avatar into a dynamic circular SVG favicon. |
-| **Discord** | Real-time WebSocket presence — native status glyphs, custom status, Spotify progress bar, multi-activity switcher, and game icons. |
-| **Last.fm** | Live now-playing and recent plays with album art, ambient cover tint, and play count. |
+| **Hero & Favicon** | Pulls live Discord avatar and animated decoration via Lanyard, and mirrors the avatar into a rounded-corner PNG favicon. |
+| **Discord** | Real-time WebSocket presence — native status glyphs, custom status as a live bio line, Spotify progress bar, extra activities you can switch to, console platforms, and game icons that fall back from rich-presence art → app icon → Discord's detectable-games list by name. |
+| **GitHub** | One hand-picked repo (set in `src/config/site.ts`) with live language, stars, and last push from the public API. |
 | **Letterboxd** | Four-poster shelf synced from Letterboxd RSS with years, ratings, and direct film links. |
-| **X** | Profile card with banner, avatar, display name, and handle. |
-| **Extras** | Discord component-embed link preview for `heat.rest` and a toggleable canvas snowfall layer. |
+| **Extras** | Discord component-embed link preview for `heat.rest` and a toggleable canvas snowfall layer that drifts with your cursor. |
 
 <br />
 

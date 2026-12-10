@@ -1,4 +1,3 @@
-export { XCard } from "./XCard";
 export { LetterboxdCard } from "./LetterboxdCard";
-export { LastfmCard } from "./LastfmCard";
+export { GitHubCard } from "./GitHubCard";
 export { DiscordCard } from "./DiscordCard";

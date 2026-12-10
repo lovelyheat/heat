@@ -33,13 +33,8 @@ function resolveRawAsset(raw: string | undefined, applicationId?: string): strin
   if (raw.startsWith("spotify:")) {
     return `https://i.scdn.co/image/${raw.slice("spotify:".length)}`;
   }
-  if (raw.startsWith("mp:external/")) {
-    const httpsIdx = raw.indexOf("/https/");
-    if (httpsIdx !== -1) return `https://${raw.slice(httpsIdx + "/https/".length)}`;
-    const httpIdx = raw.indexOf("/http/");
-    if (httpIdx !== -1) return `https://${raw.slice(httpIdx + "/http/".length)}`;
-    return `https://media.discordapp.net/external/${raw.slice("mp:external/".length)}`;
-  }
+  // Discord's media proxy serves mp:external/ and mp:attachments/ reliably; origin URLs are often hotlink-blocked or http-only.
+  if (raw.startsWith("mp:")) return `https://media.discordapp.net/${raw.slice(3)}`;
   if (raw.startsWith("https://")) return raw;
   if (raw.startsWith("youtube:")) return `https://i.ytimg.com/vi/${raw.slice("youtube:".length)}/hqdefault.jpg`;
   if (raw.startsWith("twitch:")) {
@@ -63,6 +58,15 @@ export function getActivityAssetUrl(
   }
   if (!activity.assets?.large_image) return null;
   return resolveRawAsset(activity.assets?.small_image, activity.application_id);
+}
+
+/** Server-resolved app icon: by application id, else by detectable-game name. Covers games with no rich-presence assets. */
+export function getActivityIconUrl(activity: LanyardActivity): string | null {
+  const params = new URLSearchParams();
+  if (activity.application_id) params.set("id", activity.application_id);
+  if (activity.name) params.set("name", activity.name);
+  const query = params.toString();
+  return query ? `/api/discord/app-icon?${query}` : null;
 }
 
 export function extractRichActivities(lanyard: LanyardData | null): RichPresenceItem[] {
